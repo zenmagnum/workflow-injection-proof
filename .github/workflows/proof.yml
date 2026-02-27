@@ -1,0 +1,22 @@
+name: Output Injection Proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Simulated pull_request.head.ref"
+        required: true
+        default: "safe-branch"
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vulnerable echo to GITHUB_OUTPUT
+        id: pr-head
+        run: |
+          echo "ref=${{ inputs.ref }}" >> "$GITHUB_OUTPUT"
+          echo "done"
+      - name: Show normalized output
+        run: |
+          echo "Normalized ref was: ${{ steps.pr-head.outputs.ref }}"
